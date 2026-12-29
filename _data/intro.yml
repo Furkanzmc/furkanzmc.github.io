@@ -32,4 +32,4 @@ commands:
   - command: rss
     url: /feed.xml
     description: subscribe
-hint: 'j/k scroll, Ctrl-D/Ctrl-U half page, Ctrl-O/Ctrl-I back/forward, : command line'
+hint: 'j/k scroll, Ctrl-D/Ctrl-U half page, gg/G top/bottom, Ctrl-O/Ctrl-I back/forward, : command line'

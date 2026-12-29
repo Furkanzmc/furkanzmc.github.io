@@ -1,6 +1,7 @@
 // Vim-style keyboard navigation.
 //   j / k            scroll one line down / up
 //   Ctrl-D / Ctrl-U  scroll half a page down / up
+//   gg / G           scroll to the top / bottom
 //   Ctrl-O / Ctrl-I  go back / forward in history; a link to go forward is
 //                    shown top right while forward history exists
 //   :                open the command line (commands come from _data/intro.yml)
@@ -9,6 +10,10 @@ document.addEventListener('DOMContentLoaded', initCommandLine)
 document.addEventListener('DOMContentLoaded', initForwardLink)
 // pageshow also fires when the page is restored from the back/forward cache.
 window.addEventListener('pageshow', updateForwardLink)
+
+// Time of the last `g` press, for the `gg` sequence.
+const SEQUENCE_TIMEOUT_MS = 1000
+let lastGPress = 0
 
 let cmdline
 let cmdInput
@@ -88,6 +93,15 @@ function onKeyDown(event) {
         return
     }
 
+    if (['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) {
+        return
+    }
+
+    // `gg` is two `g` presses in a row; any other key breaks the sequence.
+    const secondG =
+        event.key === 'g' && Date.now() - lastGPress < SEQUENCE_TIMEOUT_MS
+    lastGPress = 0
+
     const key = event.key.toLowerCase()
     if (event.ctrlKey) {
         if (key === 'd' || key === 'u') {
@@ -102,6 +116,14 @@ function onKeyDown(event) {
         }
     } else if (event.key === ':') {
         openCommandLine()
+    } else if (event.key === 'G') {
+        window.scrollTo(0, document.documentElement.scrollHeight)
+    } else if (event.key === 'g') {
+        if (secondG) {
+            window.scrollTo(0, 0)
+        } else {
+            lastGPress = Date.now()
+        }
     } else if (!event.shiftKey && (key === 'j' || key === 'k')) {
         window.scrollBy(0, (key === 'j' ? 1 : -1) * lineHeight())
     } else {
