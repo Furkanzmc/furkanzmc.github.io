@@ -448,3 +448,53 @@ div.highlighter-rouge div.highlight {
         display: none;
     }
 }
+
+// -------------- FOLDS (Vim :help fold) -------------- //
+// <details class="fold"> renders like Vim's closed fold line:
+//   +--  3 lines: title ······················
+details.fold {
+    margin: 0.4em 0;
+
+    > summary {
+        display: flex;
+        overflow: hidden;
+        white-space: nowrap;
+        cursor: pointer;
+        list-style: none;
+        background: var(--blockquote-bg);
+        color: var(--link);
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        // "+--  3 lines: " (the count is set by init.js).
+        &::before {
+            content: '+-- ' attr(data-lines) ' lines: ';
+            white-space: pre;
+        }
+
+        // The dot filler Vim draws to the end of the line.
+        &::after {
+            content: '····································································································································';
+            flex: 1;
+            min-width: 0;
+            margin-left: 1ch;
+            overflow: hidden;
+            color: var(--nontext);
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--type-fg);
+        }
+    }
+
+    &[open] > summary::before {
+        content: '--- ';
+    }
+
+    &[open] > summary::after {
+        content: none;
+    }
+}

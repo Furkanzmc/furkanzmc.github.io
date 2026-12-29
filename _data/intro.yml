@@ -26,6 +26,12 @@ commands:
   - command: zerron
     url: /zerron/
     description: apps from Zerron Labs
+  - command: now
+    url: /now/
+    description: what I'm up to
+  - command: wiki
+    url: /wiki/
+    description: books and links
   - command: about
     url: /about/
     description: interests and talks

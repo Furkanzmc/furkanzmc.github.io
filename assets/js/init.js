@@ -43,7 +43,16 @@ function initToggle(button, cookieName, options, apply) {
     button.addEventListener('click', () => select((index + 1) % options.length))
 }
 
+// Vim shows how many lines a closed fold hides: "+--  3 lines: title".
+function initFolds() {
+    document.querySelectorAll('details.fold').forEach((fold) => {
+        const lines = fold.querySelectorAll('li, :scope > p').length
+        fold.querySelector('summary').dataset.lines = Math.max(lines, 1)
+    })
+}
+
 function onContentLoaded() {
+    initFolds()
     const alignmentButton = document.querySelector('#alignment-button')
     initToggle(alignmentButton, 'alignment', ALIGNMENT_OPTIONS, (alignment) => {
         alignmentButton.textContent = alignment
