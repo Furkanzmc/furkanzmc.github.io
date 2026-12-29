@@ -1,0 +1,32 @@
+# Text of the home page, rendered in the style of Vim's :intro screen.
+title: zmc.space
+subtitle: Furkan Uzumcu
+# One line per entry. Markdown is allowed.
+lines:
+  - software engineer working on Qt/QML and developer tools
+  - interested in programming languages, UI/UX development, and declarative programming
+  - Vim user, compact split mechanical keyboard enthusiast
+links:
+  - title: email
+    url: mailto:zmc@duck.com
+  - title: github
+    url: https://github.com/Furkanzmc
+  - title: linkedin
+    url: https://www.linkedin.com/in/furkanzmc/
+  - title: youtube
+    url: https://www.youtube.com/@Furkanzmc
+# Commands for the : command line (available on every page).
+commands:
+  - command: dev
+    url: /dev/
+    description: tech writing
+  - command: self
+    url: /self/
+    description: personal writing
+  - command: about
+    url: /about/
+    description: interests and talks
+  - command: rss
+    url: /feed.xml
+    description: subscribe
+hint: 'j/k scroll, Ctrl-D/Ctrl-U half page, Ctrl-O/Ctrl-I back/forward, : command line'

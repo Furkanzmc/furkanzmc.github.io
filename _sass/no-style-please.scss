@@ -1,49 +1,76 @@
 // -------------- THEME SWITCHER -------------- //
-@import '/assets/css/cosmic_latte.light.css' screen;
-@import '/assets/css/cosmic_latte.dark.css' screen and
-    (prefers-color-scheme: dark);
-
-html {
-    --bg: #fff8e7; // Normal:guibg
-    --headings: #abb0c0;
-    --text: #485a62; // Normal:guifg
-    --date: #1f8332; // Label
-    --category: #b28761; // Tag
-    --fenced-block: #b28761; // Tag
-    --link: #0075c9; // Link
-    --footer-text: #485a62; // StatusLineNC
-    --divider: #459d90; // PreProc
-    --status-line-mode-fg: #c5cbdb; // StatusLineMode:fg
-    --status-line-mode-bg: #4c5764; // StatusLineMode:bg
-    --blockquote-bg: #efe4d2; // CursorLine:bg
-    --type-fg: #a154ae; // Type:fg
+// Catppuccin: Latte (light) and Mocha (dark), mauve accent.
+@mixin latte-palette {
+    --ctp-base: #eff1f5;
+    --ctp-mantle: #e6e9ef;
+    --ctp-text: #4c4f69;
+    --ctp-subtext0: #6c6f85;
+    --ctp-overlay2: #7c7f93;
+    --ctp-overlay1: #8c8fa1;
+    --ctp-pink: #ea76cb;
+    --ctp-mauve: #8839ef;
+    --ctp-red: #d20f39;
+    --ctp-peach: #fe640b;
+    --ctp-yellow: #df8e1d;
+    --ctp-green: #40a02b;
+    --ctp-teal: #179299;
+    --ctp-sky: #04a5e5;
+    --ctp-blue: #1e66f5;
+    --ctp-lavender: #7287fd;
 }
 
-@mixin dark-appearance {
-    --bg: #202a31;
-    --headings: #abb0c0;
-    --text: #abb0c0;
-    --date: #1f8332;
-    --category: #b28761;
-    --fenced-block: #b28761;
-    --link: #5496bd;
-    --footer-text: #abb0c0;
-    --divider: #007f8a;
-    --status-line-mode-fg: #364850;
-    --status-line-mode-bg: #b1b4a2;
-    --blockquote-bg: #2b3740;
-    --type-fg: #9b85bb;
+@mixin mocha-palette {
+    --ctp-base: #1e1e2e;
+    --ctp-mantle: #181825;
+    --ctp-text: #cdd6f4;
+    --ctp-subtext0: #a6adc8;
+    --ctp-overlay2: #9399b2;
+    --ctp-overlay1: #7f849c;
+    --ctp-pink: #f5c2e7;
+    --ctp-mauve: #cba6f7;
+    --ctp-red: #f38ba8;
+    --ctp-peach: #fab387;
+    --ctp-yellow: #f9e2af;
+    --ctp-green: #a6e3a1;
+    --ctp-teal: #94e2d5;
+    --ctp-sky: #89dceb;
+    --ctp-blue: #89b4fa;
+    --ctp-lavender: #b4befe;
+}
+
+html {
+    @include latte-palette;
 }
 
 html[data-theme='dark'] {
-    @include dark-appearance;
+    @include mocha-palette;
 }
 
 @media (prefers-color-scheme: dark) {
     html[data-theme='auto'] {
-        @include dark-appearance;
+        @include mocha-palette;
     }
 }
+
+// Semantic colors, shared by both flavors.
+html {
+    --bg: var(--ctp-base);
+    --headings: var(--ctp-mauve);
+    --text: var(--ctp-text);
+    --date: var(--ctp-green);
+    --category: var(--ctp-peach);
+    --fenced-block: var(--ctp-peach);
+    --link: var(--ctp-blue);
+    --footer-text: var(--ctp-subtext0);
+    --divider: var(--ctp-teal);
+    --status-line-mode-fg: var(--ctp-base);
+    --status-line-mode-bg: var(--ctp-mauve);
+    --blockquote-bg: var(--ctp-mantle);
+    --type-fg: var(--ctp-mauve);
+    --nontext: var(--ctp-overlay1);
+}
+
+@import 'highlight';
 
 // -------------------------------------------- //
 
@@ -330,5 +357,94 @@ div.highlighter-rouge div.highlight {
     &:after {
         content: '```';
         color: var(--fenced-block);
+    }
+}
+
+// -------------- INTRO (Vim :intro) -------------- //
+.back-link {
+    display: inline-block;
+    margin-bottom: 1em;
+}
+
+.intro {
+    position: relative;
+    min-height: 70vh;
+    padding-left: 2ch;
+    text-align: center;
+    line-height: 1.6;
+
+    // Vim's NonText "~" filler down the left edge.
+    &::before {
+        content: '~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~\A~';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        overflow: hidden;
+        white-space: pre;
+        line-height: inherit;
+        color: var(--nontext);
+    }
+
+    h1 {
+        margin: 2em 0 0;
+        color: var(--headings);
+    }
+
+    p {
+        margin: 0;
+    }
+
+    .intro-gap {
+        height: 1.6em;
+    }
+
+    .intro-commands {
+        display: inline-grid;
+        grid-template-columns: auto auto auto;
+        gap: 0 1ch;
+        text-align: left;
+    }
+
+    .intro-hint {
+        color: var(--nontext);
+    }
+}
+
+// -------------- COMMAND LINE (:) -------------- //
+#cmdline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    padding: 0.2em 1em;
+    background: var(--bg);
+    color: var(--text);
+
+    &[hidden] {
+        display: none;
+    }
+
+    input {
+        flex: 1;
+        border: 0;
+        outline: 0;
+        padding: 0;
+        margin: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+    }
+}
+
+// -------------- FORWARD LINK (<C-i>) -------------- //
+#forward-link {
+    position: fixed;
+    top: 1rem;
+    right: 2rem;
+
+    &[hidden] {
+        display: none;
     }
 }

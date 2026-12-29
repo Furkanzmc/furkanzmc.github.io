@@ -10,8 +10,7 @@ posts.size > include.limit-%} {%-assign limit_exceeded = true-%} {%-else-%}
         </span>
         <a href="{{ post.url | relative_url }}">{{ post.title | downcase }}</a>
         <span class="category">
-            {% for category in post.category %} #{{ category | downcase }} {%
-            endfor %}
+            {% for tag in post.tags %} #{{ tag | downcase }} {% endfor %}
         </span>
     </li>
     {%- endfor -%} {%- if include.show_more and limit_exceeded -%}

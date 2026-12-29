@@ -1,0 +1,56 @@
+// Rouge syntax highlighting with Catppuccin colors.
+.highlight,
+.highlight pre,
+.highlight table {
+    background: var(--blockquote-bg);
+    color: var(--ctp-text);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.highlight {
+    .hll { background-color: var(--ctp-mantle); }
+
+    // Comments
+    .c, .cm, .c1, .cs { color: var(--ctp-overlay1); }
+    .cp { color: var(--ctp-pink); }       // preprocessor
+    .cpf { color: var(--ctp-green); }     // #include <file>
+
+    .err { color: var(--ctp-red); }
+
+    // Keywords
+    .k, .kd, .kn, .kp, .kr, .ow { color: var(--ctp-mauve); }
+    .kc { color: var(--ctp-peach); }      // true, false, null
+    .kt { color: var(--ctp-yellow); }     // types
+
+    // Names
+    .n, .h, .nx, .ni, .w { color: var(--ctp-text); }
+    .na { color: var(--ctp-yellow); }     // attribute
+    .nb { color: var(--ctp-red); }        // builtin
+    .bp { color: var(--ctp-red); }
+    .nc, .nn { color: var(--ctp-yellow); }// class, namespace
+    .no, .nd, .ne { color: var(--ctp-peach); }
+    .nf { color: var(--ctp-blue); }       // function
+    .nl, .py { color: var(--ctp-lavender); } // label, property
+    .nt { color: var(--ctp-blue); }       // tag
+    .nv, .vc, .vg, .vi { color: var(--ctp-text); }
+
+    // Operators and punctuation
+    .o { color: var(--ctp-sky); }
+    .p { color: var(--ctp-overlay2); }
+
+    // Numbers
+    .m, .mf, .mh, .mi, .mo, .il { color: var(--ctp-peach); }
+
+    // Strings
+    .l, .ld, .s, .s1, .s2, .sb, .sc, .sd, .sh, .si, .sx, .ss, .dl { color: var(--ctp-green); }
+    .se, .sr { color: var(--ctp-pink); }  // escapes, regex
+
+    // Generic (diffs, prompts, markup)
+    .gd { color: var(--ctp-red); }
+    .gi { color: var(--ctp-green); }
+    .gh, .gu { color: var(--ctp-mauve); font-weight: bold; }
+    .gp { color: var(--ctp-overlay1); font-weight: bold; }
+    .ge { font-style: italic; }
+    .gs { font-weight: bold; }
+}

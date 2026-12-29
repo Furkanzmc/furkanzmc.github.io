@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+{%- assign intro = site.data.intro -%}
+<div class="intro">
+    <h1>{{ intro.title }}</h1>
+    <p>{{ intro.subtitle }}</p>
+    <div class="intro-gap"></div>
+    {%- for line in intro.lines -%}
+    <p>{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    {%- endfor -%}
+    <div class="intro-gap"></div>
+    <p>
+        {%- for link in intro.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>{% unless forloop.last %} · {% endunless %}
+        {%- endfor -%}
+    </p>
+    <div class="intro-gap"></div>
+    <div class="intro-commands">
+        {%- for command in intro.commands -%}
+        <span>type</span>
+        <a href="{{ command.url | relative_url }}">{{ ':' | append: command.command | append: '<Enter>' | escape }}</a>
+        <span>{{ command.description }}</span>
+        {%- endfor -%}
+    </div>
+    <div class="intro-gap"></div>
+    <p class="intro-hint">{{ intro.hint }}</p>
+</div>

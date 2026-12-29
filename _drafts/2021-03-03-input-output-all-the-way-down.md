@@ -4,7 +4,7 @@ title:  "Vim: Buffer is King"
 description: "Learn to use the potential of the buffers to its limits"
 date: 2021-03-03
 draft: true
-category:
+tags:
   - vim
   - neovim
 ---
