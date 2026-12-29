@@ -369,7 +369,7 @@ div.highlighter-rouge div.highlight {
 .intro {
     position: relative;
     min-height: 70vh;
-    padding-left: 2ch;
+    padding-left: 4ch;
     text-align: center;
     line-height: 1.6;
 
@@ -393,6 +393,11 @@ div.highlighter-rouge div.highlight {
 
     p {
         margin: 0;
+    }
+
+    // The `lines` from intro.yml read as a paragraph, so they stay left-aligned.
+    .intro-lines {
+        text-align: left;
     }
 
     .intro-gap {

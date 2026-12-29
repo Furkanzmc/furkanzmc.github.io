@@ -1,11 +1,13 @@
 # Text of the home page, rendered in the style of Vim's :intro screen.
 title: zmc.space
-subtitle: Furkan Uzumcu
+subtitle: thinking in public
 # One line per entry. Markdown is allowed.
 lines:
-  - software engineer working on Qt/QML and developer tools
-  - interested in programming languages, UI/UX development, and declarative programming
-  - Vim user, compact split mechanical keyboard enthusiast
+  - Hey! I'm Furkan Uzumcu. Currently a principal software engineer working on Autodesk Alias.
+  - I'm interested in programming languages, UI/UX development, declarative programming and systems programming
+  - Outside of work, I think a lot of human relationships, philoshopy, the wisdom of feelings, and how to live a good life.
+  - I use Vim btw and a compact split mechanical keyboard enthusiast
+  - This is where I think in public. Opinions are hopefully mine, they may be incorrect and raw.
 links:
   - title: email
     url: mailto:zmc@duck.com
@@ -26,9 +28,6 @@ commands:
   - command: zerron
     url: /zerron/
     description: apps from Zerron Labs
-  - command: now
-    url: /now/
-    description: what I'm up to
   - command: wiki
     url: /wiki/
     description: books and links

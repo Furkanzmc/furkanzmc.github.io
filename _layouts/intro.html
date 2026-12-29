@@ -7,9 +7,11 @@ layout: default
     <h1>{{ intro.title }}</h1>
     <p>{{ intro.subtitle }}</p>
     <div class="intro-gap"></div>
+    <div class="intro-lines">
     {%- for line in intro.lines -%}
     <p>{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</p>
     {%- endfor -%}
+    </div>
     <div class="intro-gap"></div>
     <p>
         {%- for link in intro.links -%}
