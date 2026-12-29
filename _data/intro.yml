@@ -23,6 +23,9 @@ commands:
   - command: self
     url: /self/
     description: personal writing
+  - command: zerron
+    url: /zerron/
+    description: apps from Zerron Labs
   - command: about
     url: /about/
     description: interests and talks

@@ -1,74 +1,59 @@
 document.addEventListener('DOMContentLoaded', onContentLoaded)
+
 const ALIGNMENT_OPTIONS = ['left', 'center']
-let ALIGNMENT_INDEX = 1
 const THEME_OPTIONS = ['light', 'dark', 'auto']
-let THEME_INDEX = 2
 
-function setAlignment(alignment) {
-    const button = document.querySelector('#alignment-button')
-    button.innerHTML = alignment
-    const site_body = document.querySelector('.site-body')
-    site_body.style.margin = alignment === 'left' ? 0 : 'auto'
-    document.cookie = 'alignment=' + alignment
+function getCookie(name) {
+    const prefix = name + '='
+    const row = document.cookie
+        .split('; ')
+        .find((entry) => entry.startsWith(prefix))
+    return row ? row.slice(prefix.length) : undefined
 }
 
-function setTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme)
-    const button = document.querySelector('#theme-button')
-    button.innerHTML = theme
-    document.cookie = 'background=' + theme
-}
-
-function initAlignment() {
-    // Select our toggle button
-    const button = document.querySelector('#alignment-button')
-
-    // Add an event listener for a click
-    button.addEventListener('click', (e) => {
-        setAlignment(ALIGNMENT_OPTIONS[ALIGNMENT_INDEX])
-        ALIGNMENT_INDEX++
-        if (ALIGNMENT_INDEX === ALIGNMENT_OPTIONS.length) {
-            ALIGNMENT_INDEX = 0
-        }
-    })
-
-    if (document.cookie !== '') {
-        const value = document.cookie
-            .split('; ')
-            .find((row) => row.startsWith('alignment='))
-            ?.split('=')[1]
-        setAlignment(value)
+function setCookie(name, value) {
+    // path=/ so the value is shared by every section of the site, not just
+    // the directory of the page that set it.
+    let cookie = `${name}=${value}; path=/; max-age=31536000; SameSite=Lax`
+    if (location.protocol === 'https:') {
+        cookie += '; Secure'
     }
+    document.cookie = cookie
 }
 
-function initTheme() {
-    // Select our toggle button
-    const button = document.querySelector('#theme-button')
-
-    // Add an event listener for a click
-    button.addEventListener('click', (e) => {
-        setTheme(THEME_OPTIONS[THEME_INDEX])
-        THEME_INDEX++
-        if (THEME_INDEX === THEME_OPTIONS.length) {
-            THEME_INDEX = 0
-        }
-    })
-
-    if (document.cookie !== '') {
-        const value = document.cookie
-            .split('; ')
-            .find((row) => row.startsWith('background='))
-            ?.split('=')[1]
-        setTheme(value)
+// A toggle's stored value, falling back to the value rendered in its button
+// (the site default) when the cookie is missing or not one of the options.
+function initToggle(button, cookieName, options, apply) {
+    const stored = getCookie(cookieName)
+    let index = options.indexOf(stored)
+    if (index === -1) {
+        index = options.indexOf(button.textContent.trim())
     }
+    if (index === -1) {
+        index = 0
+    }
+
+    function select(newIndex) {
+        index = newIndex
+        apply(options[index])
+        setCookie(cookieName, options[index])
+    }
+
+    apply(options[index])
+    button.addEventListener('click', () => select((index + 1) % options.length))
 }
 
 function onContentLoaded() {
-    initAlignment()
-    initTheme()
+    const alignmentButton = document.querySelector('#alignment-button')
+    initToggle(alignmentButton, 'alignment', ALIGNMENT_OPTIONS, (alignment) => {
+        alignmentButton.textContent = alignment
+        document.querySelector('.site-body').style.margin =
+            alignment === 'left' ? 0 : 'auto'
+    })
 
-    if (document.cookie === '') {
-        document.cookie =
-            'alignment=center; background=auto; SameSite=strict; Secure'
-    }
+    const themeButton = document.querySelector('#theme-button')
+    initToggle(themeButton, 'background', THEME_OPTIONS, (theme) => {
+        themeButton.textContent = theme
+        document.documentElement.setAttribute('data-theme', theme)
+    })
 }
