@@ -74,6 +74,8 @@ And not **125%** - where you over-function, abandon yourself, and try to carry t
 
 Just **100%**. You bring your whole self to the table, and they bring theirs.
 
+But we are still human, we need other people. We need to be heard, comforted, understood, and occasionally carried.
+
 After the tofu pudding, I walked toward Mount Keelung. 300 meters of stone stairs disappearing into
 the clouds. Step by step, the gap between my memory and reality widened. And just as I reached the
 summit, the rain came back. Cool, gentle, and forgiving.
