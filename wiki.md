@@ -12,6 +12,7 @@ Books I'm reading and links I want to keep. Click a fold to open it.
 <!-- Add books as: - *Title* by Author -->
 
 - The Power of Now by Eckhart Tolle
+- The Grieving Brain by Mary-Frances O'Connor
 
 </details>
 
